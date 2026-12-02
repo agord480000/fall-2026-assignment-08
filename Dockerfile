@@ -15,6 +15,8 @@ RUN npm ci
 # Copy source
 COPY tsconfig.json ./
 COPY src ./src
+COPY tests ./tests
+#local docker couldnt find module earlier so had to add this -asher
 
 # Compile TypeScript to JavaScript
 RUN npx tsc

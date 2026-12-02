@@ -18,52 +18,126 @@ describe('GET /health', () => {
 // TODO: Write tests for the add endpoint
 // ============================================================
 describe('GET /api/v1/add', () => {
-  it.todo('should return the sum of two numbers');
+  it('should return the sum of two numbers', async () => {
+    const res = await request.get('/api/v1/add').query({ a: 3, b: 50 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 53 });
+  });
 
-  it.todo('should handle negative numbers');
+  it('should handle negative numbers', async () => {
+    const res = await request.get('/api/v1/add').query({ a: -3, b: 50 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 47 });
+  });
 
-  it.todo('should return 400 if operands are missing');
+  it('should handle decimal numbers', async () => {
+    const res = await request.get('/api/v1/add').query({ a: '0.1', b: '0.2' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body.result).toBeCloseTo(0.3);
+  });
 
-  it.todo('should return 400 if operands are not numbers');
+  it('should return 400 if operands are missing', async () => {
+    const res = await request.get('/api/v1/add').query({ a: 3 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if operands are not numbers', async () => {
+    const res = await request.get('/api/v1/add').query({ a: 'hello', b: 50 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
 // TODO: Write tests for the subtract endpoint
 // ============================================================
 describe('GET /api/v1/subtract', () => {
-  it.todo('should return the difference of two numbers');
+  it('should return the difference of two numbers', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: 10, b: 4 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 6 });
+  });
 
-  it.todo('should handle negative numbers');
+  it('should handle negative numbers', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: -10, b: 4 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: -14 });
+  });
 
-  it.todo('should return 400 if operands are missing');
+  it('should return 400 if operands are missing', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: 10 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 
-  it.todo('should return 400 if operands are not numbers');
+  it('should return 400 if operands are not numbers', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: 'hello', b: 4 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
 // TODO: Write tests for the multiply endpoint
 // ============================================================
 describe('GET /api/v1/multiply', () => {
-  it.todo('should return the product of two numbers');
+  it('should return the product of two numbers', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: 10, b: 4 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 40 });
+  });
 
-  it.todo('should handle negative numbers');
+  it('should handle negative numbers', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: -10, b: 4 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: -40 });
+  });
 
-  it.todo('should return 400 if operands are missing');
+  it('should return 400 if operands are missing', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: 10 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 
-  it.todo('should return 400 if operands are not numbers');
+  it('should return 400 if operands are not numbers', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: 'hello', b: 4 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
 // TODO: Write tests for the divide endpoint
 // ============================================================
 describe('GET /api/v1/divide', () => {
-  it.todo('should return the quotient of two numbers');
+  it('should return the quotient of two numbers', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: 10, b: 2 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 5 });
+  });
 
-  it.todo('should handle negative numbers');
+  it('should handle negative numbers', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: -10, b: 2 });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: -5 });
+  });
 
-  it.todo('should return 400 if operands are missing');
+  it('should return 400 if operands are missing', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: 10 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 
-  it.todo('should return 400 if operands are not numbers');
+  it('should return 400 if operands are not numbers', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: 'hello', b: 2 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 
-  it.todo('should return 400 when b is 0 (division by zero)');
+  it('should return 400 when b is 0 (division by zero)', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: 10, b: 0 });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Division by zero' });
+  });
 });
